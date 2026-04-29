@@ -121,9 +121,11 @@ class Backend(ABC):
                 self._activity[key] = time.monotonic()
             return result
 
-    async def get_terminal_info(self, user_id: str) -> Optional[dict]:
+    async def get_terminal_info(
+        self, user_id: str, policy_id: str = "default"
+    ) -> Optional[dict]:
         """Look up an existing terminal without creating one."""
-        return None
+        return self._instances.get(self._key(user_id, policy_id))
 
     async def touch_activity(
         self, user_id: str, policy_id: str = "default"

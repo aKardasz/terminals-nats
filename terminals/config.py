@@ -54,5 +54,14 @@ class Settings(BaseSettings):
     max_storage: str = ""          # TERMINALS_MAX_STORAGE
     allowed_images: str = ""       # TERMINALS_ALLOWED_IMAGES (comma-separated globs)
 
+    # Optional NATS runtime registration
+    nats_url: str = ""
+    nats_name: str = "terminals"
+    nats_instance_id: str = "default"
+    nats_connect_timeout: float = 2.0
+    nats_control_queue: str = "terminals-control"
+    runtime_registry_heartbeat_interval_seconds: int = 30
+    runtime_registry_freshness_seconds: int = 90
+
 
 settings = Settings()

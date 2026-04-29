@@ -570,9 +570,11 @@ class KubernetesOperatorBackend(Backend):
 
             return None
 
-    async def get_terminal_info(self, user_id: str) -> Optional[dict]:
+    async def get_terminal_info(
+        self, user_id: str, policy_id: str = "default"
+    ) -> Optional[dict]:
         """Look up an existing terminal from the K8s CRD without creating one."""
-        cr = await self._get_terminal_cr(user_id)
+        cr = await self._get_terminal_cr(user_id, policy_id)
         if cr is None:
             return None
 
